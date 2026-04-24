@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Order Online — Sakura House</title>
+  <link rel="stylesheet" href="../css/main.css" />
+  <link rel="stylesheet" href="../css/auth.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <nav class="nav" id="nav">
+    <a href="../index.html" class="nav-logo">Sakura House</a>
+    <ul class="nav-links">
+      <li><a href="./index.html">Home</a></li>
+      <li><a href="./menu.html">Menu</a></li>
+      <li><a href="./reservations.html">Reservations</a></li>
+      <li><a href="./order.html" class="active">Order Online</a></li>
+      <li><a href="./about.html">About</a></li>
+    </ul>
+    <div class="nav-right">
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+        <span class="theme-icon-dark"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></span>
+        <span class="theme-icon-light"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg></span>
+      </button>
+    </div>
+    <button class="nav-mobile-toggle" id="mobileToggle"><span></span><span></span><span></span></button>
+  </nav>
+  <div class="mobile-menu" id="mobileMenu">
+    <ul>
+      <li><a href="../index.html">Home</a></li>
+      <li><a href="menu.html">Menu</a></li>
+      <li><a href="./reservations.html">Reservations</a></li>
+      <li><a href="./order.html">Order Online</a></li>
+      <li><a href="./about.html">About</a></li>
+    </ul>
+  </div>
+
+  <div class="page-header">
+    <div class="page-header-bg"><img src="https://images.unsplash.com/photo-1617196034183-421b4040ed20?w=1400&q=80" alt="Order Online"/><div class="hero-overlay"></div></div>
+    <div class="page-header-content">
+      <p class="section-label">Delivery &amp; Takeaway</p>
+      <h1>Order Online</h1>
+    </div>
+  </div>
+
+  <section class="order-page">
+    <div class="order-layout">
+
+      <!-- MENU ITEMS -->
+      <div class="order-menu">
+        <div class="menu-filters" style="margin-bottom:2rem">
+          <button class="filter-btn active" data-filter="all">All</button>
+          <button class="filter-btn" data-filter="japanese">Japanese</button>
+          <button class="filter-btn" data-filter="chinese">Chinese</button>
+          <button class="filter-btn" data-filter="thai">Thai</button>
+          <button class="filter-btn" data-filter="korean">Korean</button>
+          <button class="filter-btn" data-filter="vietnamese">Vietnamese</button>
+          <button class="filter-btn" data-filter="indian">Indo-Chinese</button>
+        </div>
+
+        <div class="menu-grid">
+
+          <div class="menu-item" data-cuisine="japanese">
+            <div class="menu-item-img"><img src="https://images.unsplash.com/photo-1553621042-f6e147245754?w=600&q=80" alt="Sushi"></div>
+            <div class="menu-item-body">
+              <h3>Omakase Sushi Set</h3>
+              <p>Eight pieces of chef-selected nigiri with miso soup.</p>
+              <div class="menu-item-footer">
+                <span class="dish-price">&#8377;1,200</span>
+                <button class="add-to-cart" onclick="addToCart('Omakase Sushi Set', 1200)" title="Add to order">+</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="menu-item" data-cuisine="japanese">
+            <div class="menu-item-img"><img src="https://images.unsplash.com/photo-1569718212165-3a8278d5f624?w=600&q=80" alt="Ramen" loading="lazy"/></div>
+            <div class="menu-item-body">
+              <h3>Tonkotsu Ramen</h3>
+              <p>18-hour broth, chashu pork, soft-boiled egg.</p>
+              <div class="menu-item-footer">
+                <span class="dish-price">&#8377;620</span>
+                <button class="add-to-cart" onclick="addToCart('Tonkotsu Ramen', 620)" title="Add to order">+</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="menu-item" data-cuisine="chinese">
+            <div class="menu-item-img"><img src="https://images.unsplash.com/photo-1626804475297-41608ea09aeb?w=600&q=80" alt="Dim Sum" loading="lazy"/></div>
+            <div class="menu-item-body">
+              <h3>Steamed Dim Sum</h3>
+              <p>Six delicate prawn and pork dumplings.</p>
+              <div class="menu-item-footer">
+                <span class="dish-price">&#8377;480</span>
+                <button class="add-to-cart" onclick="addToCart('Steamed Dim Sum', 480)" title="Add to order">+</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="menu-item" data-cuisine="chinese">
+            <div class="menu-item-img"><img src="https://images.unsplash.com/photo-1563245372-f21724e3856d?w=600&q=80" alt="Peking Duck" loading="lazy"/></div>
+            <div class="menu-item-body">
+              <h3>Peking Duck Pancakes</h3>
+              <p>Crispy roasted duck with hoisin and cucumber.</p>
+              <div class="menu-item-footer">
+                <span class="dish-price">&#8377;980</span>
+                <button class="add-to-cart" onclick="addToCart('Peking Duck Pancakes', 980)" title="Add to order">+</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="menu-item" data-cuisine="thai">
+            <div class="menu-item-img"><img src="https://images.unsplash.com/photo-1455619452474-d2be8b1e70cd?w=600&q=80" alt="Curry" loading="lazy"/></div>
+            <div class="menu-item-body">
+              <h3>Green Thai Curry</h3>
+              <p>Coconut milk curry with vegetables and jasmine rice.</p>
+              <div class="menu-item-footer">
+                <span class="dish-price">&#8377;540</span>
+                <button class="add-to-cart" onclick="addToCart('Green Thai Curry', 540)" title="Add to order">+</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="menu-item" data-cuisine="thai">
+            <div class="menu-item-img"><img src="https://images.unsplash.com/photo-1562565652-a0d8f0c59eb4?w=600&q=80" alt="Pad Thai" loading="lazy"/></div>
+            <div class="menu-item-body">
+              <h3>Pad Thai</h3>
+              <p>Wok-fried noodles with prawns, tofu and peanuts.</p>
+              <div class="menu-item-footer">
+                <span class="dish-price">&#8377;560</span>
+                <button class="add-to-cart" onclick="addToCart('Pad Thai', 560)" title="Add to order">+</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="menu-item" data-cuisine="korean">
+            <div class="menu-item-img"><img src="https://images.unsplash.com/photo-1498654896293-37aacf113fd9?w=600&q=80" alt="Bibimbap" loading="lazy"/></div>
+            <div class="menu-item-body">
+              <h3>Bibimbap</h3>
+              <p>Mixed rice bowl with bulgogi beef and gochujang.</p>
+              <div class="menu-item-footer">
+                <span class="dish-price">&#8377;580</span>
+                <button class="add-to-cart" onclick="addToCart('Bibimbap', 580)" title="Add to order">+</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="menu-item" data-cuisine="vietnamese">
+            <div class="menu-item-img"><img src="https://images.unsplash.com/photo-1582878826629-29b7ad1cdc43?w=600&q=80" alt="Pho" loading="lazy"/></div>
+            <div class="menu-item-body">
+              <h3>Beef Pho</h3>
+              <p>Slow-cooked beef broth, herbs and rice noodles.</p>
+              <div class="menu-item-footer">
+                <span class="dish-price">&#8377;520</span>
+                <button class="add-to-cart" onclick="addToCart('Beef Pho', 520)" title="Add to order">+</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="menu-item" data-cuisine="indian">
+            <div class="menu-item-img"><img src="https://images.unsplash.com/photo-1585937421612-70a008356fbe?w=600&q=80" alt="Schezwan" loading="lazy"/></div>
+            <div class="menu-item-body">
+              <h3>Schezwan Paneer</h3>
+              <p>Cottage cheese in spicy Schezwan sauce with peppers.</p>
+              <div class="menu-item-footer">
+                <span class="dish-price">&#8377;440</span>
+                <button class="add-to-cart" onclick="addToCart('Schezwan Paneer', 440)" title="Add to order">+</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="menu-item" data-cuisine="indian">
+            <div class="menu-item-img"><img src="https://images.unsplash.com/photo-1603133872878-684f208fb84b?w=600&q=80" alt="Hakka Noodles" loading="lazy"/></div>
+            <div class="menu-item-body">
+              <h3>Chicken Hakka Noodles</h3>
+              <p>Wok-tossed noodles with chicken and vegetables.</p>
+              <div class="menu-item-footer">
+                <span class="dish-price">&#8377;460</span>
+                <button class="add-to-cart" onclick="addToCart('Chicken Hakka Noodles', 460)" title="Add to order">+</button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- CART SIDEBAR -->
+      <aside class="cart-sidebar">
+        <h3>Your Order</h3>
+        <div id="cartEmpty" class="cart-empty">No items added yet.<br>Choose from the menu.</div>
+        <div id="cartItems" class="cart-items"></div>
+        <div id="cartTotal" class="cart-total" style="display:none">
+          <span>Total</span>
+          <span class="cart-total-amount" id="cartTotalAmount">&#8377;0</span>
+        </div>
+
+        <form id="orderForm" style="margin-top:1.5rem">
+          <div class="form-group">
+            <label>Name</label>
+            <input type="text" placeholder="Your name" required />
+          </div>
+          <div class="form-group">
+            <label>Phone</label>
+            <input type="tel" placeholder="+91 98765 43210" required />
+          </div>
+          <div class="form-group">
+            <label>Order Type</label>
+            <select required>
+              <option value="">Select</option>
+              <option>Delivery</option>
+              <option>Takeaway</option>
+            </select>
+          </div>
+          <div class="form-group" id="addressGroup">
+            <label>Delivery Address</label>
+            <textarea placeholder="Your full address..." rows="3"></textarea>
+          </div>
+          <button type="submit" class="form-submit" id="checkoutBtn">Place Order</button>
+        </form>
+      </aside>
+
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <p class="footer-logo">Sakura House</p>
+        <p>Authentic Asian cuisine, crafted with passion and served with warmth since 2008.</p>
+      </div>
+      <div class="footer-links-group">
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="./menu.html">Menu</a></li>
+          <li><a href="./reservations.html">Reservations</a></li>
+          <li><a href="./order.html">Order Online</a></li>
+          <li><a href="./about.html">About Us</a></li>
+        </ul>
+      </div>
+      <div class="footer-links-group">
+        <h4>Visit Us</h4>
+        <p>42 Anna Salai, Nungambakkam<br>Chennai, Tamil Nadu 600006</p>
+      </div>
+      <div class="footer-links-group">
+        <h4>Hours</h4>
+        <p>Mon – Fri: 12:00 PM – 11:00 PM</p>
+        <p style="margin-top:0.75rem">Sat – Sun: 11:00 AM – 11:30 PM</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2025 Sakura House. All rights reserved.</p>
+      <p>Designed with care in Chennai.</p>
+    </div>
+  </footer>
+
+  <script src="../js/auth.js"></script>
+  <script>
+    // PROTECTED PAGE — require login
+    if (!AUTH.isLoggedIn()) {
+      var overlay = document.createElement("div");
+      overlay.className = "auth-gate-overlay";
+      overlay.innerHTML = `
+        <div>
+          <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#C9A96E" stroke-width="1"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        </div>
+        <h2>Members Only</h2>
+        <p>Please sign in to access this section of Sakura House.</p>
+        <a href="login.html?next=${ encodeURIComponent(window.location.href) }" class="btn-primary">Sign In to Continue</a>
+        <a href="../index.html" style="font-size:0.8rem;color:rgba(255,255,255,0.3);margin-top:0.5rem;text-decoration:none;">← Back to Home</a>
+      `;
+      document.addEventListener("DOMContentLoaded", function() { document.body.appendChild(overlay); });
+    }
+  </script>
+  <script src="../js/main.js"></script>
+</body>
+</html>

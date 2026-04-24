@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Menu — Sakura House</title>
+  <link rel="stylesheet" href="../css/main.css" />
+  <link rel="stylesheet" href="../css/auth.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <nav class="nav" id="nav">
+    <a href="../index.html" class="nav-logo">Sakura House</a>
+    <ul class="nav-links">
+      <li><a href="../index.html">Home</a></li>
+      <li><a href="./menu.html" class="active">Menu</a></li>
+      <li><a href="./reservations.html">Reservations</a></li>
+      <li><a href="./order.html">Order Online</a></li>
+      <li><a href="./about.html">About</a></li>
+    </ul>
+    <div class="nav-right">
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+        <span class="theme-icon-dark"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></span>
+        <span class="theme-icon-light"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg></span>
+      </button>
+      <a href="./reservations.html" class="btn-nav">Reserve a Table</a>
+    </div>
+    <button class="nav-mobile-toggle" id="mobileToggle"><span></span><span></span><span></span></button>
+  </nav>
+  <div class="mobile-menu" id="mobileMenu">
+    <ul>
+      <li><a href="../index.html">Home</a></li>
+      <li><a href="./menu.html">Menu</a></li>
+      <li><a href="./reservations.html">Reservations</a></li>
+      <li><a href="./order.html">Order Online</a></li>
+      <li><a href="./about.html">About</a></li>
+    </ul>
+  </div>
+
+  <div class="page-header">
+    <div class="page-header-bg"><img src="https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?w=1400&q=80" alt="Menu"/><div class="hero-overlay"></div></div>
+    <div class="page-header-content">
+      <p class="section-label">Explore</p>
+      <h1>Our Menu</h1>
+    </div>
+  </div>
+
+  <section class="menu-page">
+    <div class="menu-filters">
+      <button class="filter-btn active" data-filter="all">All</button>
+      <button class="filter-btn" data-filter="japanese">Japanese</button>
+      <button class="filter-btn" data-filter="chinese">Chinese</button>
+      <button class="filter-btn" data-filter="thai">Thai</button>
+      <button class="filter-btn" data-filter="korean">Korean</button>
+      <button class="filter-btn" data-filter="vietnamese">Vietnamese</button>
+      <button class="filter-btn" data-filter="indian">Indian Asian</button>
+    </div>
+
+    <div class="menu-grid">
+
+      <!-- JAPANESE -->
+      <div class="menu-item" data-cuisine="japanese">
+        <div class="menu-item-img"><img src="https://images.unsplash.com/photo-1553621042-f6e147245754?w=600&q=80" alt="Sushi"></div>
+        <div class="menu-item-body">
+          <h3>Omakase Sushi Set</h3>
+          <p>Eight pieces of chef-selected nigiri with miso soup and pickled ginger.</p>
+          <div class="menu-item-footer">
+            <div class="menu-tags"><span class="menu-tag">Japanese</span><span class="menu-tag">Seafood</span></div>
+            <span class="dish-price">&#8377;1,200</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="menu-item" data-cuisine="japanese">
+        <div class="menu-item-img"><img src="https://images.unsplash.com/photo-1569718212165-3a8278d5f624?w=600&q=80" alt="Ramen" loading="lazy"/></div>
+        <div class="menu-item-body">
+          <h3>Tonkotsu Ramen</h3>
+          <p>Rich 18-hour pork bone broth, chashu, soft-boiled egg, nori, bamboo shoots.</p>
+          <div class="menu-item-footer">
+            <div class="menu-tags"><span class="menu-tag">Japanese</span><span class="menu-tag">Pork</span></div>
+            <span class="dish-price">&#8377;620</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="menu-item" data-cuisine="japanese">
+        <div class="menu-item-img"><img src="https://images.unsplash.com/photo-1547592180-85f173990554?w=600&q=80" alt="Tempura" loading="lazy"/></div>
+        <div class="menu-item-body">
+          <h3>Ebi Tempura</h3>
+          <p>Crispy battered tiger prawns served with dipping sauce and daikon radish.</p>
+          <div class="menu-item-footer">
+            <div class="menu-tags"><span class="menu-tag">Japanese</span><span class="menu-tag">Fried</span></div>
+            <span class="dish-price">&#8377;780</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- CHINESE -->
+      <div class="menu-item" data-cuisine="chinese">
+        <div class="menu-item-img"><img src="https://images.unsplash.com/photo-1626804475297-41608ea09aeb?w=600&q=80" alt="Dim Sum" loading="lazy"/></div>
+        <div class="menu-item-body">
+          <h3>Steamed Dim Sum Basket</h3>
+          <p>Six delicate prawn and pork har gow dumplings, steamed in bamboo.</p>
+          <div class="menu-item-footer">
+            <div class="menu-tags"><span class="menu-tag">Chinese</span><span class="menu-tag">Steamed</span></div>
+            <span class="dish-price">&#8377;480</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="menu-item" data-cuisine="chinese">
+        <div class="menu-item-img"><img src="https://images.unsplash.com/photo-1563245372-f21724e3856d?w=600&q=80" alt="Peking Duck" loading="lazy"/></div>
+        <div class="menu-item-body">
+          <h3>Peking Duck Pancakes</h3>
+          <p>Crispy roasted duck with hoisin sauce, cucumber and spring onion in thin pancakes.</p>
+          <div class="menu-item-footer">
+            <div class="menu-tags"><span class="menu-tag">Chinese</span><span class="menu-tag">Duck</span></div>
+            <span class="dish-price">&#8377;980</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="menu-item" data-cuisine="chinese">
+        <div class="menu-item-img"><img src="https://images.unsplash.com/photo-1585032226651-759b368d7246?w=600&q=80" alt="Noodles" loading="lazy"/></div>
+        <div class="menu-item-body">
+          <h3>Wok-Fried Noodles</h3>
+          <p>Hand-pulled noodles stir-fried with vegetables, soy sauce and sesame oil.</p>
+          <div class="menu-item-footer">
+            <div class="menu-tags"><span class="menu-tag">Chinese</span><span class="menu-tag">Vegetarian</span></div>
+            <span class="dish-price">&#8377;420</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- THAI -->
+      <div class="menu-item" data-cuisine="thai">
+        <div class="menu-item-img"><img src="https://images.unsplash.com/photo-1455619452474-d2be8b1e70cd?w=600&q=80" alt="Green Curry" loading="lazy"/></div>
+        <div class="menu-item-body">
+          <h3>Green Thai Curry</h3>
+          <p>Fragrant coconut milk curry with seasonal vegetables and jasmine rice.</p>
+          <div class="menu-item-footer">
+            <div class="menu-tags"><span class="menu-tag">Thai</span><span class="menu-tag">Veg</span></div>
+            <span class="dish-price">&#8377;540</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="menu-item" data-cuisine="thai">
+        <div class="menu-item-img"><img src="https://images.unsplash.com/photo-1562565652-a0d8f0c59eb4?w=600&q=80" alt="Pad Thai" loading="lazy"/></div>
+        <div class="menu-item-body">
+          <h3>Pad Thai</h3>
+          <p>Classic wok-fried rice noodles with prawns, tofu, bean sprouts and peanuts.</p>
+          <div class="menu-item-footer">
+            <div class="menu-tags"><span class="menu-tag">Thai</span><span class="menu-tag">Noodles</span></div>
+            <span class="dish-price">&#8377;560</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- KOREAN -->
+      <div class="menu-item" data-cuisine="korean">
+        <div class="menu-item-img"><img src="https://images.unsplash.com/photo-1498654896293-37aacf113fd9?w=600&q=80" alt="Bibimbap" loading="lazy"/></div>
+        <div class="menu-item-body">
+          <h3>Bibimbap</h3>
+          <p>Mixed rice bowl with assorted vegetables, bulgogi beef, egg and gochujang.</p>
+          <div class="menu-item-footer">
+            <div class="menu-tags"><span class="menu-tag">Korean</span><span class="menu-tag">Beef</span></div>
+            <span class="dish-price">&#8377;580</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="menu-item" data-cuisine="korean">
+        <div class="menu-item-img"><img src="https://images.unsplash.com/photo-1547592180-85f173990554?w=600&q=80" alt="Korean Fried Chicken" loading="lazy"/></div>
+        <div class="menu-item-body">
+          <h3>Korean Fried Chicken</h3>
+          <p>Double-fried chicken glazed with sweet soy or spicy gochujang sauce.</p>
+          <div class="menu-item-footer">
+            <div class="menu-tags"><span class="menu-tag">Korean</span><span class="menu-tag">Chicken</span></div>
+            <span class="dish-price">&#8377;680</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- VIETNAMESE -->
+      <div class="menu-item" data-cuisine="vietnamese">
+        <div class="menu-item-img"><img src="https://images.unsplash.com/photo-1582878826629-29b7ad1cdc43?w=600&q=80" alt="Pho" loading="lazy"/></div>
+        <div class="menu-item-body">
+          <h3>Beef Pho</h3>
+          <p>Traditional Vietnamese noodle soup with slow-cooked beef broth, herbs and rice noodles.</p>
+          <div class="menu-item-footer">
+            <div class="menu-tags"><span class="menu-tag">Vietnamese</span><span class="menu-tag">Soup</span></div>
+            <span class="dish-price">&#8377;520</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="menu-item" data-cuisine="vietnamese">
+        <div class="menu-item-img"><img src="https://images.unsplash.com/photo-1541014741259-de529411b96a?w=600&q=80" alt="Spring Rolls" loading="lazy"/></div>
+        <div class="menu-item-body">
+          <h3>Fresh Spring Rolls</h3>
+          <p>Rice paper rolls with prawns, vermicelli, lettuce and peanut dipping sauce.</p>
+          <div class="menu-item-footer">
+            <div class="menu-tags"><span class="menu-tag">Vietnamese</span><span class="menu-tag">Light</span></div>
+            <span class="dish-price">&#8377;380</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- INDIAN ASIAN -->
+      <div class="menu-item" data-cuisine="indian">
+        <div class="menu-item-img"><img src="https://images.unsplash.com/photo-1585937421612-70a008356fbe?w=600&q=80" alt="Indian Asian" loading="lazy"/></div>
+        <div class="menu-item-body">
+          <h3>Schezwan Paneer</h3>
+          <p>Cottage cheese tossed in spicy Schezwan sauce with bell peppers and spring onions.</p>
+          <div class="menu-item-footer">
+            <div class="menu-tags"><span class="menu-tag">Indo-Chinese</span><span class="menu-tag">Veg</span></div>
+            <span class="dish-price">&#8377;440</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="menu-item" data-cuisine="indian">
+        <div class="menu-item-img"><img src="https://images.unsplash.com/photo-1603133872878-684f208fb84b?w=600&q=80" alt="Hakka Noodles" loading="lazy"/></div>
+        <div class="menu-item-body">
+          <h3>Chicken Hakka Noodles</h3>
+          <p>Wok-tossed noodles with chicken, vegetables and house Indo-Chinese sauce.</p>
+          <div class="menu-item-footer">
+            <div class="menu-tags"><span class="menu-tag">Indo-Chinese</span><span class="menu-tag">Chicken</span></div>
+            <span class="dish-price">&#8377;460</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <p class="footer-logo">Sakura House</p>
+        <p>Authentic Asian cuisine, crafted with passion and served with warmth since 2008.</p>
+      </div>
+      <div class="footer-links-group">
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="./menu.html">Menu</a></li>
+          <li><a href="./reservations.html">Reservations</a></li>
+          <li><a href="./order.html">Order Online</a></li>
+          <li><a href="./about.html">About Us</a></li>
+        </ul>
+      </div>
+      <div class="footer-links-group">
+        <h4>Visit Us</h4>
+        <p>42 Anna Salai, Nungambakkam<br>Chennai, Tamil Nadu 600006</p>
+        <p style="margin-top:0.75rem">+91 44 2345 6789</p>
+      </div>
+      <div class="footer-links-group">
+        <h4>Hours</h4>
+        <p>Mon – Fri: 12:00 PM – 11:00 PM</p>
+        <p style="margin-top:0.75rem">Sat – Sun: 11:00 AM – 11:30 PM</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2025 Sakura House. All rights reserved.</p>
+      <p>Designed with care in Chennai.</p>
+    </div>
+  </footer>
+
+  <script src="../js/auth.js"></script>
+  <script src="../js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login — Sakura House</title>
+  <link rel="stylesheet" href="../css/main.css" />
+  <link rel="stylesheet" href="../css/auth.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+</head>
+<body class="auth-body">
+
+  <!-- Particle canvas bg -->
+  <canvas id="authCanvas"></canvas>
+
+  <!-- LOGO -->
+  <a href="../index.html" class="auth-logo">Sakura House</a>
+
+  <!-- CARD -->
+  <div class="auth-wrap">
+    <div class="auth-card" id="authCard">
+
+      <!-- TABS -->
+      <div class="auth-tabs">
+        <button class="auth-tab active" id="tabLogin" onclick="switchTab('login')">Sign In</button>
+        <button class="auth-tab" id="tabSignup" onclick="switchTab('signup')">Create Account</button>
+      </div>
+
+      <!-- ======= LOGIN FORM ======= -->
+      <div id="loginForm">
+        <h2 class="auth-title">Welcome Back</h2>
+        <p class="auth-sub">Sign in to reserve your table or place an order.</p>
+
+        <div class="form-group">
+          <label for="loginUsername">Username</label>
+          <div class="input-wrap">
+            <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+            <input type="text" id="loginUsername" placeholder="Enter your username" autocomplete="username" />
+          </div>
+          <span class="field-error" id="loginUsernameErr"></span>
+        </div>
+
+        <div class="form-group">
+          <label for="loginPassword">Password</label>
+          <div class="input-wrap">
+            <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            <input type="password" id="loginPassword" placeholder="Enter your password" autocomplete="current-password" />
+            <button type="button" class="eye-btn" onclick="toggleEye('loginPassword',this)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+          </div>
+          <span class="field-error" id="loginPasswordErr"></span>
+        </div>
+
+        <div class="auth-meta">
+          <label class="checkbox-label">
+            <input type="checkbox" id="rememberMe" />
+            <span>Remember me</span>
+          </label>
+        </div>
+
+        <button class="auth-submit" id="loginBtn" onclick="doLogin()">
+          <span>Sign In</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </button>
+
+        <p class="auth-switch">Don't have an account? <a href="#" onclick="switchTab('signup')">Create one →</a></p>
+
+        <div class="auth-demo-hint">
+          <span>Demo admin:</span> username <strong>admin</strong> · password <strong>Admin@123</strong>
+        </div>
+      </div>
+
+      <!-- ======= SIGNUP FORM ======= -->
+      <div id="signupForm" style="display:none">
+        <h2 class="auth-title">Join Sakura House</h2>
+        <p class="auth-sub">Create your account to unlock reservations and online ordering.</p>
+
+        <div class="form-group">
+          <label for="signupUsername">Username <span class="label-hint">3–24 chars, letters/numbers/_</span></label>
+          <div class="input-wrap">
+            <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+            <input type="text" id="signupUsername" placeholder="Choose a username" autocomplete="username" oninput="liveValidateUsername()" />
+            <span class="input-check" id="usernameCheck"></span>
+          </div>
+          <span class="field-error" id="signupUsernameErr"></span>
+        </div>
+
+        <div class="form-group">
+          <label for="signupEmail">Email Address</label>
+          <div class="input-wrap">
+            <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            <input type="email" id="signupEmail" placeholder="you@email.com" autocomplete="email" />
+          </div>
+          <span class="field-error" id="signupEmailErr"></span>
+        </div>
+
+        <div class="form-group">
+          <label for="signupPassword">Password</label>
+          <div class="input-wrap">
+            <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            <input type="password" id="signupPassword" placeholder="Create a strong password" autocomplete="new-password" oninput="liveValidatePassword()" />
+            <button type="button" class="eye-btn" onclick="toggleEye('signupPassword',this)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+          </div>
+          <span class="field-error" id="signupPasswordErr"></span>
+          <!-- Password strength bar -->
+          <div class="pw-strength" id="pwStrength">
+            <div class="pw-strength-bar" id="pwStrengthBar"></div>
+          </div>
+          <div class="pw-rules" id="pwRules">
+            <span id="ruleLen">✗ 8+ characters</span>
+            <span id="ruleUpper">✗ Uppercase</span>
+            <span id="ruleLower">✗ Lowercase</span>
+            <span id="ruleNum">✗ Number</span>
+            <span id="ruleSpecial">✗ Special char</span>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="signupConfirm">Confirm Password</label>
+          <div class="input-wrap">
+            <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 12l2 2 4-4"/><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            <input type="password" id="signupConfirm" placeholder="Repeat your password" autocomplete="new-password" />
+          </div>
+          <span class="field-error" id="signupConfirmErr"></span>
+        </div>
+
+        <button class="auth-submit" id="signupBtn" onclick="doSignup()">
+          <span>Create Account</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </button>
+
+        <p class="auth-switch">Already have an account? <a href="#" onclick="switchTab('login')">Sign in →</a></p>
+      </div>
+
+    </div><!-- /auth-card -->
+  </div><!-- /auth-wrap -->
+
+  <script src="../js/auth.js"></script>
+  <script>
+    // If already logged in, send to home
+    if (AUTH.isLoggedIn()) {
+      const params = new URLSearchParams(window.location.search);
+      window.location.href = params.get('next') || '../index.html';
+    }
+
+    // -- Tab switch
+    function switchTab(tab) {
+      document.getElementById('loginForm').style.display  = tab === 'login'  ? '' : 'none';
+      document.getElementById('signupForm').style.display = tab === 'signup' ? '' : 'none';
+      document.getElementById('tabLogin').classList.toggle('active',  tab === 'login');
+      document.getElementById('tabSignup').classList.toggle('active', tab === 'signup');
+      clearErrors();
+    }
+
+    function clearErrors() {
+      document.querySelectorAll('.field-error').forEach(e => e.textContent = '');
+      document.querySelectorAll('.input-wrap').forEach(e => e.classList.remove('error','success'));
+    }
+
+    function setError(id, msg) {
+      document.getElementById(id).textContent = msg;
+      const wrap = document.getElementById(id.replace('Err',''))?.closest?.('.input-wrap');
+      if (wrap) { wrap.classList.add('error'); wrap.classList.remove('success'); }
+    }
+    function setSuccess(inputId) {
+      const wrap = document.getElementById(inputId)?.closest?.('.input-wrap');
+      if (wrap) { wrap.classList.remove('error'); wrap.classList.add('success'); }
+    }
+
+    // -- Login
+    function doLogin() {
+      clearErrors();
+      const btn = document.getElementById('loginBtn');
+      btn.classList.add('loading');
+      btn.disabled = true;
+
+      setTimeout(() => {
+        const result = AUTH.login({
+          username: document.getElementById('loginUsername').value.trim(),
+          password: document.getElementById('loginPassword').value,
+        });
+        btn.classList.remove('loading');
+        btn.disabled = false;
+
+        if (!result.ok) {
+          setError('login' + result.field.charAt(0).toUpperCase() + result.field.slice(1) + 'Err', result.msg);
+          shakeCard();
+          return;
+        }
+
+        btn.innerHTML = '<span>Success!</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>';
+        btn.classList.add('success');
+        setTimeout(() => {
+          const params = new URLSearchParams(window.location.search);
+          window.location.href = params.get('next') || '../index.html';
+        }, 800);
+      }, 600);
+    }
+
+    // -- Signup
+    function doSignup() {
+      clearErrors();
+      const btn = document.getElementById('signupBtn');
+      btn.classList.add('loading');
+      btn.disabled = true;
+
+      setTimeout(() => {
+        const result = AUTH.signup({
+          username:        document.getElementById('signupUsername').value.trim(),
+          email:           document.getElementById('signupEmail').value.trim(),
+          password:        document.getElementById('signupPassword').value,
+          confirmPassword: document.getElementById('signupConfirm').value,
+        });
+        btn.classList.remove('loading');
+        btn.disabled = false;
+
+        if (!result.ok) {
+          const fieldMap = { username:'signupUsernameErr', email:'signupEmailErr', password:'signupPasswordErr', confirmPassword:'signupConfirmErr' };
+          setError(fieldMap[result.field] || 'signupUsernameErr', result.msg);
+          shakeCard();
+          return;
+        }
+
+        btn.innerHTML = '<span>Account Created!</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>';
+        btn.classList.add('success');
+        setTimeout(() => {
+          const params = new URLSearchParams(window.location.search);
+          window.location.href = params.get('next') || '../index.html';
+        }, 900);
+      }, 700);
+    }
+
+    // -- Eye toggle
+    function toggleEye(inputId, btn) {
+      const input = document.getElementById(inputId);
+      const isText = input.type === 'text';
+      input.type = isText ? 'password' : 'text';
+      btn.innerHTML = isText
+        ? `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>`
+        : `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>`;
+    }
+
+    // -- Live username validation
+    function liveValidateUsername() {
+      const val = document.getElementById('signupUsername').value.trim();
+      const err = AUTH.validateUsername(val);
+      const errEl = document.getElementById('signupUsernameErr');
+      const checkEl = document.getElementById('usernameCheck');
+      if (!val) { errEl.textContent = ''; checkEl.textContent = ''; return; }
+      if (err) {
+        errEl.textContent = err;
+        checkEl.textContent = '✗';
+        checkEl.style.color = '#ef4444';
+      } else if (AUTH.findByUsername(val)) {
+        errEl.textContent = 'Username is already taken.';
+        checkEl.textContent = '✗';
+        checkEl.style.color = '#ef4444';
+      } else {
+        errEl.textContent = '';
+        checkEl.textContent = '✓';
+        checkEl.style.color = '#22c55e';
+      }
+    }
+
+    // -- Live password strength
+    function liveValidatePassword() {
+      const p = document.getElementById('signupPassword').value;
+      const rules = [
+        { id: 'ruleLen',     ok: p.length >= 8 },
+        { id: 'ruleUpper',   ok: /[A-Z]/.test(p) },
+        { id: 'ruleLower',   ok: /[a-z]/.test(p) },
+        { id: 'ruleNum',     ok: /[0-9]/.test(p) },
+        { id: 'ruleSpecial', ok: /[^A-Za-z0-9]/.test(p) },
+      ];
+      let score = rules.filter(r => r.ok).length;
+      rules.forEach(r => {
+        const el = document.getElementById(r.id);
+        el.textContent = (r.ok ? '✓ ' : '✗ ') + el.textContent.slice(2);
+        el.style.color = r.ok ? '#22c55e' : '';
+      });
+      const bar = document.getElementById('pwStrengthBar');
+      const colors = ['#ef4444','#f97316','#eab308','#84cc16','#22c55e'];
+      bar.style.width = (score / 5 * 100) + '%';
+      bar.style.background = colors[score - 1] || '#ef4444';
+    }
+
+    function shakeCard() {
+      const card = document.getElementById('authCard');
+      card.classList.remove('shake');
+      void card.offsetWidth; // reflow
+      card.classList.add('shake');
+    }
+
+    // Enter key support
+    document.addEventListener('keydown', e => {
+      if (e.key !== 'Enter') return;
+      if (document.getElementById('loginForm').style.display !== 'none') doLogin();
+      else doSignup();
+    });
+
+    // -- Particle canvas background
+    const canvas = document.getElementById('authCanvas');
+    const ctx = canvas.getContext('2d');
+    let particles = [];
+
+    function resize() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    resize();
+    window.addEventListener('resize', resize);
+
+    class Particle {
+      constructor() { this.reset(); }
+      reset() {
+        this.x = Math.random() * canvas.width;
+        this.y = Math.random() * canvas.height;
+        this.size = Math.random() * 1.5 + 0.3;
+        this.speedX = (Math.random() - 0.5) * 0.3;
+        this.speedY = -Math.random() * 0.4 - 0.1;
+        this.opacity = Math.random() * 0.5 + 0.1;
+        this.life = 0;
+        this.maxLife = Math.random() * 200 + 100;
+      }
+      update() {
+        this.x += this.speedX;
+        this.y += this.speedY;
+        this.life++;
+        if (this.life > this.maxLife || this.y < 0) this.reset();
+      }
+      draw() {
+        ctx.save();
+        ctx.globalAlpha = this.opacity * (1 - this.life / this.maxLife);
+        ctx.fillStyle = '#C9A96E';
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+    }
+
+    for (let i = 0; i < 80; i++) particles.push(new Particle());
+
+    function animateCanvas() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      particles.forEach(p => { p.update(); p.draw(); });
+      requestAnimationFrame(animateCanvas);
+    }
+    animateCanvas();
+  </script>
+</body>
+</html>

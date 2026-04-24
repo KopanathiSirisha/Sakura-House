@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sakura House — Authentic Asian Cuisine</title>
+  <link rel="stylesheet" href="./css/main.css" />
+  <link rel="stylesheet" href="./css/auth.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="nav" id="nav">
+    <a href="./index.html" class="nav-logo">Sakura House</a>
+      <ul class="nav-links">
+         <li><a href="index.html" class="active">Home</a></li>
+         <li><a href="./pages/menu.html">Menu</a></li>
+         <li><a href="./pages/reservations.html">Reservations</a></li>
+         <li><a href="./pages/order.html">Order Online</a></li>
+         <li><a href="./pages/about.html">About</a></li>
+      </ul>
+    <div class="nav-right">
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+        <span class="theme-icon-dark">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </span>
+        <span class="theme-icon-light">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+        </span>
+      </button>
+      <a href="./pages/reservations.html" class="btn-nav">Reserve a Table</a>
+    </div>
+    <button class="nav-mobile-toggle" id="mobileToggle" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- MOBILE MENU -->
+  <div class="mobile-menu" id="mobileMenu">
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="./pages/menu.html">Menu</a></li>
+      <li><a href="./pages/reservations.html">Reservations</a></li>
+      <li><a href="./pages/order.html">Order Online</a></li>
+      <li><a href="./pages/about.html">About</a></li>
+    </ul>
+  </div>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg">
+      <img src="https://images.unsplash.com/photo-1617196034183-421b4040ed20?w=1600&q=80" alt="Asian cuisine" />
+      <div class="hero-overlay"></div>
+    </div>
+    <div class="hero-content">
+      <p class="hero-label">Est. 2008 · Chennai, India</p>
+      <h1 class="hero-title">Where Every Dish<br><em>Tells a Story</em></h1>
+      <p class="hero-sub">Authentic flavors from across Asia — crafted with tradition,<br>served with heart.</p>
+      <div class="hero-actions">
+        <a href="pages/menu.html" class="btn-primary">Explore Menu</a>
+        <a href="./pages/reservations.html" class="btn-ghost">Book a Table</a>
+      </div>
+    </div>
+    <div class="hero-scroll">
+      <span>Scroll</span>
+      <div class="hero-scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- INTRO STRIP -->
+  <section class="intro-strip">
+    <div class="intro-item">
+      <span class="intro-number">12+</span>
+      <span class="intro-text">Years of Excellence</span>
+    </div>
+    <div class="intro-divider"></div>
+    <div class="intro-item">
+      <span class="intro-number">80+</span>
+      <span class="intro-text">Signature Dishes</span>
+    </div>
+    <div class="intro-divider"></div>
+    <div class="intro-item">
+      <span class="intro-number">6</span>
+      <span class="intro-text">Asian Cuisines</span>
+    </div>
+    <div class="intro-divider"></div>
+    <div class="intro-item">
+      <span class="intro-number">4.9</span>
+      <span class="intro-text">Guest Rating</span>
+    </div>
+  </section>
+
+  <!-- FEATURED DISHES -->
+  <section class="section dishes-section">
+    <div class="section-header">
+      <p class="section-label">Chef's Selection</p>
+      <h2 class="section-title">Signature Dishes</h2>
+    </div>
+    <div class="dishes-grid">
+
+      <article class="dish-card dish-card--large">
+        <div class="dish-card-img">
+          <img src="https://images.unsplash.com/photo-1569718212165-3a8278d5f624?w=800&q=80" alt="Ramen" loading="lazy"/>
+          <div class="dish-card-tag">Japan</div>
+        </div>
+        <div class="dish-card-body">
+          <div>
+            <h3>Tonkotsu Ramen</h3>
+            <p>Rich pork bone broth, chashu pork, soft-boiled egg, nori, bamboo shoots.</p>
+          </div>
+          <div class="dish-card-footer">
+            <span class="dish-price">&#8377;620</span>
+            <a href="./pages/order.html" class="btn-text">Order Now</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="dish-card">
+        <div class="dish-card-img">
+          <img src="https://images.unsplash.com/photo-1626804475297-41608ea09aeb?w=600&q=80" alt="Dim Sum" loading="lazy"/>
+          <div class="dish-card-tag">China</div>
+        </div>
+        <div class="dish-card-body">
+          <div>
+            <h3>Steamed Dim Sum</h3>
+            <p>Delicate prawn and pork dumplings, steamed to perfection.</p>
+          </div>
+          <div class="dish-card-footer">
+            <span class="dish-price">&#8377;480</span>
+            <a href="./pages/order.html" class="btn-text">Order Now</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="dish-card">
+        <div class="dish-card-img">
+          <img src="https://images.unsplash.com/photo-1455619452474-d2be8b1e70cd?w=600&q=80" alt="Thai Curry" loading="lazy"/>
+          <div class="dish-card-tag">Thailand</div>
+        </div>
+        <div class="dish-card-body">
+          <div>
+            <h3>Green Thai Curry</h3>
+            <p>Fragrant coconut milk curry with vegetables and jasmine rice.</p>
+          </div>
+          <div class="dish-card-footer">
+            <span class="dish-price">&#8377;540</span>
+            <a href="./pages/order.html" class="btn-text">Order Now</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="dish-card">
+        <div class="dish-card-img">
+          <img src="https://images.unsplash.com/photo-1553621042-f6e147245754?w=600&q=80" alt="Sushi" loading="lazy"/>
+          <div class="dish-card-tag">Japan</div>
+        </div>
+        <div class="dish-card-body">
+          <div>
+            <h3>Omakase Sushi Set</h3>
+            <p>Eight pieces of chef-selected nigiri with miso soup.</p>
+          </div>
+          <div class="dish-card-footer">
+            <span class="dish-price">&#8377;1,200</span>
+            <a href="./pages/order.html" class="btn-text">Order Now</a>
+          </div>
+        </div>
+      </article>
+
+    </div>
+    <div class="section-cta">
+      <a href="./pages/menu.html" class="btn-outline">View Full Menu</a>
+    </div>
+  </section>
+
+  <!-- SPLIT SECTION — STORY -->
+  <section class="split-section">
+    <div class="split-img">
+      <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=900&q=80" alt="Restaurant interior" loading="lazy"/>
+    </div>
+    <div class="split-content">
+      <p class="section-label">Our Story</p>
+      <h2 class="section-title">A Journey Through<br><em>Asian Flavors</em></h2>
+      <p>Founded in 2008, Sakura House was born from a deep love for the diverse, rich culinary traditions of Asia. From the bustling street markets of Bangkok to the quiet ramen shops of Tokyo — we bring those flavors home.</p>
+      <p>Every ingredient is sourced with care. Every recipe is honored with respect for its origins.</p>
+      <a href="./pages/about.html" class="btn-outline">Our Story</a>
+    </div>
+  </section>
+
+  <!-- CUISINE CATEGORIES -->
+  <section class="section cuisine-section">
+    <div class="section-header">
+      <p class="section-label">Explore</p>
+      <h2 class="section-title">Six Culinary Traditions</h2>
+    </div>
+    <div class="cuisine-grid">
+      <a href="./pages/menu.html?cuisine=japanese" class="cuisine-card">
+        <img src="https://images.unsplash.com/photo-1553621042-f6e147245754?w=500&q=80" alt="Japanese" loading="lazy"/>
+        <div class="cuisine-overlay">
+          <span>Japanese</span>
+        </div>
+      </a>
+      <a href="./pages/menu.html?cuisine=chinese" class="cuisine-card">
+        <img src="https://images.unsplash.com/photo-1563245372-f21724e3856d?w=500&q=80" alt="Chinese" loading="lazy"/>
+        <div class="cuisine-overlay">
+          <span>Chinese</span>
+        </div>
+      </a>
+      <a href="pages/menu.html?cuisine=thai" class="cuisine-card">
+        <img src="https://images.unsplash.com/photo-1562565652-a0d8f0c59eb4?w=500&q=80" alt="Thai" loading="lazy"/>
+        <div class="cuisine-overlay">
+          <span>Thai</span>
+        </div>
+      </a>
+      <a href="./pages/menu.html?cuisine=korean" class="cuisine-card">
+        <img src="https://images.unsplash.com/photo-1498654896293-37aacf113fd9?w=500&q=80" alt="Korean" loading="lazy"/>
+        <div class="cuisine-overlay">
+          <span>Korean</span>
+        </div>
+      </a>
+      <a href="./pages/menu.html?cuisine=vietnamese" class="cuisine-card">
+        <img src="https://images.unsplash.com/photo-1582878826629-29b7ad1cdc43?w=500&q=80" alt="Vietnamese" loading="lazy"/>
+        <div class="cuisine-overlay">
+          <span>Vietnamese</span>
+        </div>
+      </a>
+      <a href="./pages/menu.html?cuisine=indian" class="cuisine-card">
+        <img src="https://images.unsplash.com/photo-1585937421612-70a008356fbe?w=500&q=80" alt="Indian Asian" loading="lazy"/>
+        <div class="cuisine-overlay">
+          <span>Indian Asian</span>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <!-- RESERVATION CTA -->
+  <section class="reservation-cta">
+    <div class="reservation-cta-bg">
+      <img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?w=1400&q=80" alt="Restaurant" loading="lazy"/>
+      <div class="hero-overlay"></div>
+    </div>
+    <div class="reservation-cta-content">
+      <p class="section-label">Dine With Us</p>
+      <h2>Reserve Your<br><em>Table Tonight</em></h2>
+      <p>An unforgettable dining experience awaits. Open daily from noon to 11 PM.</p>
+      <a href="./pages/reservations.html" class="btn-primary">Make a Reservation</a>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="section testimonials-section">
+    <div class="section-header">
+      <p class="section-label">Guest Reviews</p>
+      <h2 class="section-title">What Our Guests Say</h2>
+    </div>
+    <div class="testimonials-grid">
+      <div class="testimonial-card">
+        <div class="testimonial-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <p>"The tonkotsu ramen was absolutely transcendent. Broth cooked for 18 hours — you can taste every hour of it."</p>
+        <div class="testimonial-author">
+          <strong>Priya Menon</strong>
+          <span>Chennai</span>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="testimonial-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <p>"Dining here feels like traveling through Asia. Each dish is a masterclass in authentic flavors and presentation."</p>
+        <div class="testimonial-author">
+          <strong>Arjun Sharma</strong>
+          <span>Bangalore</span>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="testimonial-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <p>"The ambiance, the service, the food — everything is exceptional. Sakura House is in a league of its own."</p>
+        <div class="testimonial-author">
+          <strong>Meera Krishnan</strong>
+          <span>Chennai</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <p class="footer-logo">Sakura House</p>
+        <p>Authentic Asian cuisine, crafted with passion and served with warmth since 2008.</p>
+      </div>
+      <div class="footer-links-group">
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="./pages/menu.html">Menu</a></li>
+          <li><a href="./pages/reservations.html">Reservations</a></li>
+          <li><a href="./pages/order.html">Order Online</a></li>
+          <li><a href="./pages/about.html">About Us</a></li>
+        </ul>
+      </div>
+      <div class="footer-links-group">
+        <h4>Visit Us</h4>
+        <p>42 Anna Salai, Nungambakkam<br>Chennai, Tamil Nadu 600006</p>
+        <p style="margin-top:0.75rem">+91 44 2345 6789<br>hello@sakurahouse.in</p>
+      </div>
+      <div class="footer-links-group">
+        <h4>Hours</h4>
+        <p>Monday – Friday<br>12:00 PM – 11:00 PM</p>
+        <p style="margin-top:0.75rem">Saturday – Sunday<br>11:00 AM – 11:30 PM</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2025 Sakura House. All rights reserved.</p>
+      <p>Designed with care in Chennai.</p>
+    </div>
+  </footer>
+
+  <script src="./js/auth.js"></script>
+  <script src="./js/main.js"></script>
+</body>
+</html>

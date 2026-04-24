@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reservations — Sakura House</title>
+  <link rel="stylesheet" href="../css/main.css" />
+  <link rel="stylesheet" href="../css/auth.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <nav class="nav" id="nav">
+    <a href="../index.html" class="nav-logo">Sakura House</a>
+    <ul class="nav-links">
+      <li><a href="../index.html">Home</a></li>
+      <li><a href="./menu.html">Menu</a></li>
+      <li><a href="./reservations.html" class="active">Reservations</a></li>
+      <li><a href="./order.html">Order Online</a></li>
+      <li><a href="./about.html">About</a></li>
+    </ul>
+    <div class="nav-right">
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+        <span class="theme-icon-dark"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></span>
+        <span class="theme-icon-light"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg></span>
+      </button>
+      <a href="reservations.html" class="btn-nav">Reserve a Table</a>
+    </div>
+    <button class="nav-mobile-toggle" id="mobileToggle"><span></span><span></span><span></span></button>
+  </nav>
+  <div class="mobile-menu" id="mobileMenu">
+    <ul>
+      <li><a href="../index.html">Home</a></li>
+      <li><a href="./menu.html">Menu</a></li>
+      <li><a href="./reservations.html">Reservations</a></li>
+      <li><a href="./order.html">Order Online</a></li>
+      <li><a href="./about.html">About</a></li>
+    </ul>
+  </div>
+
+  <div class="page-header">
+    <div class="page-header-bg"><img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?w=1400&q=80" alt="Reservations"/><div class="hero-overlay"></div></div>
+    <div class="page-header-content">
+      <p class="section-label">Dine With Us</p>
+      <h1>Reservations</h1>
+    </div>
+  </div>
+
+  <section class="reservation-page">
+    <div class="reservation-layout">
+      <div class="reservation-info">
+        <p class="section-label">Plan Your Visit</p>
+        <h2>A Table Awaits<br><em>You Tonight</em></h2>
+        <p>Reserve your seat and let us take care of everything else. Private dining rooms are available for special occasions and corporate events.</p>
+        <p>For groups larger than 12 or special requests, please call us directly.</p>
+        <div class="info-list">
+          <div class="info-list-item">
+            <span class="info-list-label">Address</span>
+            <span class="info-list-value">42 Anna Salai, Nungambakkam, Chennai 600006</span>
+          </div>
+          <div class="info-list-item">
+            <span class="info-list-label">Phone</span>
+            <span class="info-list-value">+91 44 2345 6789</span>
+          </div>
+          <div class="info-list-item">
+            <span class="info-list-label">Mon – Fri</span>
+            <span class="info-list-value">12:00 PM – 11:00 PM</span>
+          </div>
+          <div class="info-list-item">
+            <span class="info-list-label">Sat – Sun</span>
+            <span class="info-list-value">11:00 AM – 11:30 PM</span>
+          </div>
+          <div class="info-list-item">
+            <span class="info-list-label">Parking</span>
+            <span class="info-list-value">Complimentary valet available from 6 PM</span>
+          </div>
+          <div class="info-list-item">
+            <span class="info-list-label">Dress code</span>
+            <span class="info-list-value">Smart casual</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-card">
+        <h3>Book a Table</h3>
+        <form id="reservationForm">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="firstName">First Name</label>
+              <input type="text" id="firstName" placeholder="Priya" required />
+            </div>
+            <div class="form-group">
+              <label for="lastName">Last Name</label>
+              <input type="text" id="lastName" placeholder="Menon" required />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="email">Email Address</label>
+            <input type="email" id="email" placeholder="priya@email.com" required />
+          </div>
+          <div class="form-group">
+            <label for="phone">Phone Number</label>
+            <input type="tel" id="phone" placeholder="+91 98765 43210" required />
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="date">Date</label>
+              <input type="date" id="date" required />
+            </div>
+            <div class="form-group">
+              <label for="time">Time</label>
+              <select id="time" required>
+                <option value="">Select time</option>
+                <option>12:00 PM</option>
+                <option>12:30 PM</option>
+                <option>1:00 PM</option>
+                <option>1:30 PM</option>
+                <option>2:00 PM</option>
+                <option>7:00 PM</option>
+                <option>7:30 PM</option>
+                <option>8:00 PM</option>
+                <option>8:30 PM</option>
+                <option>9:00 PM</option>
+                <option>9:30 PM</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="guests">Number of Guests</label>
+            <select id="guests" required>
+              <option value="">Select guests</option>
+              <option>1 Guest</option>
+              <option>2 Guests</option>
+              <option>3 Guests</option>
+              <option>4 Guests</option>
+              <option>5 Guests</option>
+              <option>6 Guests</option>
+              <option>7–10 Guests</option>
+              <option>11–12 Guests</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="occasion">Special Occasion (Optional)</label>
+            <select id="occasion">
+              <option value="">None</option>
+              <option>Birthday</option>
+              <option>Anniversary</option>
+              <option>Business Dinner</option>
+              <option>Engagement</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="requests">Special Requests</label>
+            <textarea id="requests" placeholder="Dietary requirements, seating preferences, allergies..."></textarea>
+          </div>
+          <button type="submit" class="form-submit">Confirm Reservation</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <p class="footer-logo">Sakura House</p>
+        <p>Authentic Asian cuisine, crafted with passion and served with warmth since 2008.</p>
+      </div>
+      <div class="footer-links-group">
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="./menu.html">Menu</a></li>
+          <li><a href="./reservations.html">Reservations</a></li>
+          <li><a href="./order.html">Order Online</a></li>
+          <li><a href="./about.html">About Us</a></li>
+        </ul>
+      </div>
+      <div class="footer-links-group">
+        <h4>Visit Us</h4>
+        <p>42 Anna Salai, Nungambakkam<br>Chennai, Tamil Nadu 600006</p>
+      </div>
+      <div class="footer-links-group">
+        <h4>Hours</h4>
+        <p>Mon – Fri: 12:00 PM – 11:00 PM</p>
+        <p style="margin-top:0.75rem">Sat – Sun: 11:00 AM – 11:30 PM</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2025 Sakura House. All rights reserved.</p>
+      <p>Designed with care in Chennai.</p>
+    </div>
+  </footer>
+
+  <script src="../js/auth.js"></script>
+  <script>
+    // PROTECTED PAGE — require login
+    if (!AUTH.isLoggedIn()) {
+      var overlay = document.createElement("div");
+      overlay.className = "auth-gate-overlay";
+      overlay.innerHTML = `
+        <div>
+          <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#C9A96E" stroke-width="1"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        </div>
+        <h2>Members Only</h2>
+        <p>Please sign in to access this section of Sakura House.</p>
+        <a href="./login.html?next=${ encodeURIComponent(window.location.href) }" class="btn-primary">Sign In to Continue</a>
+        <a href="../index.html" style="font-size:0.8rem;color:rgba(255,255,255,0.3);margin-top:0.5rem;text-decoration:none;">← Back to Home</a>
+      `;
+      document.addEventListener("DOMContentLoaded", function() { document.body.appendChild(overlay); });
+    }
+  </script>
+  <script src="../js/main.js"></script>
+</body>
+</html>
